@@ -3,7 +3,6 @@
 import { useState } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAdminAuth } from "@/context/AdminAuthContext";
-import { userAPI } from "@/utils/api";
 import { useRouter } from "next/navigation";
 import 'remixicon/fonts/remixicon.css'
 
