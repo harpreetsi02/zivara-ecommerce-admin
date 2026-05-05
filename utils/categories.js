@@ -12,6 +12,13 @@ export const categoryData = [
     ],
   },
   {
+    name: "Suits",
+    slug: "suits",
+    subcategories: [
+      { name: "Kurtas & Kurtis", slug: "kurtas-kurtis" },
+    ],
+  },
+  {
     name: "Topwear",
     slug: "topwear",
     subcategories: [
