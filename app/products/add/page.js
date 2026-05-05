@@ -10,7 +10,7 @@ import { categoryData } from "@/utils/categories";
 const categories = [
   "dresses", "topwear", "bottom", 
   "jewellery", "bags", "jacket", "sneakers", 
-  "suits", "sunglasses", "watches",
+  "suits", "shirts", "accessories",
 ];
 
 export default function AddProductPage() {

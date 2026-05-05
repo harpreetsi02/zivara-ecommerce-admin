@@ -9,7 +9,7 @@ import { categoryData } from "@/utils/categories";
 const categories = [
   "dresses", "topwear", "bottom", 
   "jewellery", "bags", "jacket", "sneakers", 
-  "kurti", "saree", "sunglasses", "watches",
+  "suits", "shirts", "accessories",
 ];
 
 export default function EditProductPage() {
