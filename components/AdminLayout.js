@@ -24,7 +24,7 @@ export default function AdminLayout({ children }) {
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <main className="ml-60 flex-1 p-6 min-h-screen bg-gray-50">
+      <main className="ml-60 flex-1 min-h-screen bg-gray-50">
         {children}
       </main>
     </div>

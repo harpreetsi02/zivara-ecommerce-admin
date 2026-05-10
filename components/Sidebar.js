@@ -23,55 +23,139 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-60 bg-gray-900 border-r border-gray-800 flex flex-col z-40">
+    <aside className="fixed left-0 top-0 h-screen w-72 bg-linear-to-b from-[#0b0f19] via-[#111827] to-[#0b1120] border-r border-white/10 backdrop-blur-xl flex flex-col z-50 overflow-hidden">
+
+      {/* Glow Effects */}
+      <div className="absolute -top-20 -left-[15 w-52 h-52 bg-pink-500/20 rounded-full blur-3xl"></div>
+      <div className="absolute -bottom-25 -right-15 w-60 h-60 bg-violet-500/20 rounded-full blur-3xl"></div>
 
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-gray-800">
-        <h1 className="text-white font-bold text-xl tracking-widest">ZIVARA</h1>
-        <p className="text-gray-500 text-xs mt-0.5">Admin Panel</p>
+      <div className="relative px-7 py-6 border-b border-white/10">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl bg-linear-to-br from-pink-500 to-violet-500 flex items-center justify-center shadow-lg shadow-pink-500/20">
+            <i className="ri-flashlight-fill text-white text-xl"></i>
+          </div>
+
+          <div>
+            <h1 className="text-white font-extrabold text-2xl tracking-[0.2em]">
+              ZIVARA
+            </h1>
+            <p className="text-gray-400 text-xs tracking-wide">
+              Premium Admin Panel
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Search Box */}
+      <div className="px-5 py-5">
+        <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 focus-within:border-pink-500/40 transition-all">
+          <i className="ri-search-line text-gray-400"></i>
+          <input
+            type="text"
+            placeholder="Search..."
+            className="bg-transparent outline-none text-sm text-white placeholder:text-gray-500 w-full"
+          />
+        </div>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-4 space-y-2 overflow-y-auto relative">
         {navItems.map((item) => {
           const isActive = pathname.startsWith(item.href);
+
           return (
             <Link key={item.href} href={item.href}>
-              <div className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer ${
-                isActive
-                  ? "bg-pink-500/10 text-pink-400 border border-pink-500/20"
-                  : "text-gray-400 hover:bg-gray-800 hover:text-white"
-              }`}>
-                <i className={`${item.icon} text-lg`}></i>
-                <span className="text-sm font-medium">{item.label}</span>
+              <div
+                className={`group relative flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden
+                ${
+                  isActive
+                    ? "bg-linear-to-r from-pink-500/20 to-violet-500/20 border border-pink-500/20 text-white shadow-lg shadow-pink-500/10"
+                    : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                }`}
+              >
+                {/* Active Glow */}
+                {isActive && (
+                  <div className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-linear-to-b from-pink-500 to-violet-500"></div>
+                )}
+
+                {/* Icon */}
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg transition-all
+                  ${
+                    isActive
+                      ? "bg-linear-to-br from-pink-500 to-violet-500 text-white shadow-md"
+                      : "bg-white/5 group-hover:bg-white/10"
+                  }`}
+                >
+                  <i className={item.icon}></i>
+                </div>
+
+                {/* Text */}
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold tracking-wide">
+                    {item.label}
+                  </span>
+
+                  <span className="text-[11px] text-gray-500">
+                    Manage {item.label.toLowerCase()}
+                  </span>
+                </div>
+
+                {/* Arrow */}
+                <i
+                  className={`ri-arrow-right-s-line ml-auto text-lg transition-all ${
+                    isActive
+                      ? "text-pink-400"
+                      : "text-gray-600 group-hover:text-white"
+                  }`}
+                ></i>
               </div>
             </Link>
           );
         })}
       </nav>
 
-      {/* Admin Info + Logout */}
-      <div className="px-4 py-4 border-t border-gray-800">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center">
-            <span className="text-pink-400 text-sm font-bold">
-              {admin?.name?.charAt(0).toUpperCase()}
-            </span>
+      {/* Bottom Section */}
+      <div className="relative p-4 border-t border-white/10 bg-white/2 backdrop-blur-md">
+
+        {/* Admin Card */}
+        <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl p-3 mb-4">
+          <div className="relative">
+            <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-pink-500 to-violet-500 flex items-center justify-center shadow-lg">
+              <span className="text-white text-lg font-bold">
+                {admin?.name?.charAt(0).toUpperCase()}
+              </span>
+            </div>
+
+            {/* Online Dot */}
+            <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-400 border-2 border-[#111827] rounded-full"></div>
           </div>
-          <div>
-            <p className="text-white text-xs font-medium">{admin?.name}</p>
-            <p className="text-gray-500 text-xs">Administrator</p>
+
+          <div className="flex-1">
+            <p className="text-white text-sm font-semibold">
+              {admin?.name}
+            </p>
+
+            <p className="text-gray-400 text-xs">
+              Super Administrator
+            </p>
           </div>
         </div>
+
+        {/* Logout */}
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-gray-400 hover:bg-red-500/10 hover:text-red-400 transition-all text-sm"
+          className="group w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500 hover:text-white transition-all duration-300"
         >
-          <i className="ri-logout-box-line"></i>
-          Logout
+          <i className="ri-logout-box-r-line text-lg group-hover:translate-x-1 transition-transform"></i>
+
+          <span className="text-sm font-medium">
+            Logout Account
+          </span>
         </button>
       </div>
-
     </aside>
   );
 }
+
