@@ -1,135 +1,3 @@
-// "use client";
-
-// import { useEffect, useState } from "react";
-// import AdminLayout from "@/components/AdminLayout";
-// import { adminUserAPI } from "@/utils/api";
-
-// export default function UsersPage() {
-//   const [users, setUsers] = useState([]);
-//   const [filtered, setFiltered] = useState([]);
-//   const [search, setSearch] = useState("");
-//   const [loading, setLoading] = useState(true);
-
-//   useEffect(() => { fetchUsers(); }, []);
-
-//   useEffect(() => {
-//     setFiltered(
-//       users.filter((u) =>
-//         u.name?.toLowerCase().includes(search.toLowerCase()) ||
-//         u.email?.toLowerCase().includes(search.toLowerCase())
-//       )
-//     );
-//   }, [search, users]);
-
-//   const fetchUsers = async () => {
-//     try {
-//       const data = await adminUserAPI.getAll();
-//       setUsers(data);
-//       setFiltered(data);
-//     } catch (err) {
-//       console.error(err);
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   return (
-//     <AdminLayout>
-//       <div className="mb-6">
-//         <h1 className="text-xl font-bold text-gray-800">Users</h1>
-//         <p className="text-sm text-gray-400 mt-0.5">{users.length} registered users</p>
-//       </div>
-
-//       {/* Search */}
-//       <div className="bg-white rounded-2xl border border-gray-100 px-4 py-3 flex items-center gap-3 mb-4">
-//         <i className="ri-search-line text-gray-400"></i>
-//         <input
-//           value={search}
-//           onChange={(e) => setSearch(e.target.value)}
-//           placeholder="Search by name or email..."
-//           className="flex-1 placeholder:text-gray-400 text-sm outline-none"
-//         />
-//       </div>
-
-//       {/* Stats */}
-//       <div className="grid grid-cols-3 gap-4 mb-4">
-//         {[
-//           { label: "Total Users", value: users.length, color: "bg-blue-50 text-blue-500", icon: "ri-group-line" },
-//           { label: "Admins", value: users.filter((u) => u.role === "ADMIN").length, color: "bg-pink-50 text-pink-500", icon: "ri-shield-user-line" },
-//           { label: "Customers", value: users.filter((u) => u.role === "USER").length, color: "bg-green-50 text-green-500", icon: "ri-user-line" },
-//         ].map((stat) => (
-//           <div key={stat.label} className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-3">
-//             <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
-//               <i className={`${stat.icon} text-lg`}></i>
-//             </div>
-//             <div>
-//               <p className="text-xl font-bold text-gray-800">{stat.value}</p>
-//               <p className="text-xs text-gray-400">{stat.label}</p>
-//             </div>
-//           </div>
-//         ))}
-//       </div>
-
-//       {/* Table */}
-//       <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-//         <table className="w-full">
-//           <thead className="bg-gray-50 border-b border-gray-100">
-//             <tr>
-//               {["User", "Email", "Phone", "Role", "Joined"].map((h) => (
-//                 <th key={h} className="px-5 py-3.5 text-left text-xs font-semibold text-gray-400 uppercase tracking-wide">
-//                   {h}
-//                 </th>
-//               ))}
-//             </tr>
-//           </thead>
-//           <tbody className="divide-y divide-gray-50">
-//             {loading ? (
-//               [...Array(5)].map((_, i) => (
-//                 <tr key={i}>
-//                   {[...Array(5)].map((_, j) => (
-//                     <td key={j} className="px-5 py-4">
-//                       <div className="h-4 bg-gray-100 rounded animate-pulse" />
-//                     </td>
-//                   ))}
-//                 </tr>
-//               ))
-//             ) : filtered.map((user) => (
-//               <tr key={user.id} className="hover:bg-gray-50 transition-all">
-//                 <td className="px-5 py-4">
-//                   <div className="flex items-center gap-3">
-//                     <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center shrink-0">
-//                       <span className="text-pink-500 text-xs font-bold">
-//                         {user.name?.charAt(0).toUpperCase()}
-//                       </span>
-//                     </div>
-//                     <p className="text-sm font-medium text-gray-700">{user.name}</p>
-//                   </div>
-//                 </td>
-//                 <td className="px-5 py-4 text-sm text-gray-500">{user.email}</td>
-//                 <td className="px-5 py-4 text-sm text-gray-500">{user.phone || "—"}</td>
-//                 <td className="px-5 py-4">
-//                   <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-//                     user.role === "ADMIN"
-//                       ? "bg-pink-100 text-pink-600"
-//                       : "bg-gray-100 text-gray-600"
-//                   }`}>
-//                     {user.role}
-//                   </span>
-//                 </td>
-//                 <td className="px-5 py-4 text-xs text-gray-400">
-//                   {user.createdAt
-//                     ? new Date(user.createdAt).toLocaleDateString("en-IN")
-//                     : "—"}
-//                 </td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//       </div>
-//     </AdminLayout>
-//   );
-// }
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -174,12 +42,12 @@ export default function UsersPage() {
 
   return (
     <AdminLayout>
-      <div className="min-h-screen bg-[#0b1120] text-white rounded-[32px] p-6 relative overflow-hidden">
+      <div className="min-h-screen bg-[#0b1120] text-white p-12 pl-20 relative overflow-hidden">
 
         {/* Glow Effects */}
-        <div className="absolute top-[-120px] right-[-100px] w-80 h-80 bg-pink-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -top-30 -right-25 w-80 h-80 bg-pink-500/20 rounded-full blur-3xl"></div>
 
-        <div className="absolute bottom-[-100px] left-[-100px] w-80 h-80 bg-violet-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-25 -left-25 w-80 h-80 bg-violet-500/20 rounded-full blur-3xl"></div>
 
         {/* Header */}
         <div className="relative mb-8">
@@ -201,8 +69,8 @@ export default function UsersPage() {
             </div>
 
             {/* Search */}
-            <div className="w-full lg:w-[360px]">
-              <div className="flex items-center gap-3 bg-white/[0.05] border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-xl">
+            <div className="w-full lg:w-90">
+              <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-xl">
                 <i className="ri-search-line text-gray-500"></i>
 
                 <input
@@ -253,19 +121,19 @@ export default function UsersPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 hover:translate-y-[-4px] transition-all duration-300"
+              className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/4 backdrop-blur-xl p-5 hover:-translate-y-1 transition-all duration-300"
             >
 
               {/* Glow */}
               <div
-                className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-20 bg-gradient-to-br ${stat.color}`}
+                className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-20 bg-linear-to-br ${stat.color}`}
               ></div>
 
               <div
                 className={`w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center border border-white/10 mb-5`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-lg`}
+                  className={`w-10 h-10 rounded-xl bg-linear-to-br ${stat.color} flex items-center justify-center shadow-lg`}
                 >
                   <i
                     className={`${stat.icon} text-white text-xl`}
@@ -282,14 +150,14 @@ export default function UsersPage() {
               </p>
 
               <div
-                className={`absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r ${stat.color}`}
+                className={`absolute bottom-0 left-0 h-1 w-full bg-linear-to-r ${stat.color}`}
               ></div>
             </div>
           ))}
         </div>
 
         {/* Table */}
-        <div className="relative rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-xl overflow-hidden">
+        <div className="relative rounded-4xl border border-white/10 bg-white/4 backdrop-blur-xl overflow-hidden">
 
           {/* Table Header */}
           <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
@@ -303,7 +171,7 @@ export default function UsersPage() {
               </p>
             </div>
 
-            <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/[0.03] border border-white/5">
+            <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/3 border border-white/5">
               <i className="ri-database-2-line text-pink-400"></i>
 
               <span className="text-sm text-gray-300">
@@ -316,7 +184,7 @@ export default function UsersPage() {
           <div className="overflow-x-auto">
             <table className="w-full">
 
-              <thead className="bg-white/[0.03] border-b border-white/5">
+              <thead className="bg-white/3 border-b border-white/5">
                 <tr>
                   {[
                     "User",
@@ -373,7 +241,7 @@ export default function UsersPage() {
                   filtered.map((user) => (
                     <tr
                       key={user.id}
-                      className="hover:bg-white/[0.03] transition-all"
+                      className="hover:bg-white/3 transition-all"
                     >
 
                       {/* User */}
@@ -381,7 +249,7 @@ export default function UsersPage() {
                         <div className="flex items-center gap-4">
 
                           <div className="relative">
-                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center shadow-lg">
+                            <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-pink-500 to-violet-600 flex items-center justify-center shadow-lg">
                               <span className="text-white font-bold">
                                 {user.name
                                   ?.charAt(0)

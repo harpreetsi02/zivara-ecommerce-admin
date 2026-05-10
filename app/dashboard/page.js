@@ -47,16 +47,11 @@ export default function DashboardPage() {
   };
 
   const statusColor = {
-    PENDING:
-      "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20",
-    CONFIRMED:
-      "bg-blue-500/10 text-blue-400 border border-blue-500/20",
-    SHIPPED:
-      "bg-violet-500/10 text-violet-400 border border-violet-500/20",
-    DELIVERED:
-      "bg-green-500/10 text-green-400 border border-green-500/20",
-    CANCELLED:
-      "bg-red-500/10 text-red-400 border border-red-500/20",
+    PENDING: "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20",
+    CONFIRMED: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
+    SHIPPED: "bg-violet-500/10 text-violet-400 border border-violet-500/20",
+    DELIVERED: "bg-green-500/10 text-green-400 border border-green-500/20",
+    CANCELLED: "bg-red-500/10 text-red-400 border border-red-500/20",
   };
 
   return (
@@ -79,7 +74,7 @@ export default function DashboardPage() {
             </h1>
 
             <p className="text-gray-400 mt-2 text-sm">
-              Here’s what’s happening with your store today.
+              Here's what's happening with your store today.
             </p>
           </div>
         </div>

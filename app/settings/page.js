@@ -70,9 +70,9 @@ export default function AdminSettingsPage() {
       <div className="min-h-screen bg-[#0b1120] text-white p-12 pl-20 relative overflow-hidden">
 
         {/* Background Glow */}
-        <div className="absolute top-[-120px] right-[-100px] w-80 h-80 bg-pink-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -top-30 -right-30 w-80 h-80 bg-pink-500/20 rounded-full blur-3xl"></div>
 
-        <div className="absolute bottom-[-100px] left-[-100px] w-80 h-80 bg-violet-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-25 -left-25 w-80 h-80 bg-violet-500/20 rounded-full blur-3xl"></div>
 
         {/* Header */}
         <div className="relative mb-8">
@@ -93,19 +93,19 @@ export default function AdminSettingsPage() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 relative">
 
           {/* Profile Card */}
-          <div className="rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-xl overflow-hidden relative">
+          <div className="rounded-4xl border border-white/10 bg-white/4 backdrop-blur-xl overflow-hidden relative">
 
             {/* Glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-pink-500/10 rounded-full blur-3xl"></div>
 
             {/* Cover */}
-            <div className="h-36 bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 relative">
+            <div className="h-36 bg-linear-to-r from-pink-500 via-fuchsia-500 to-violet-600 relative">
 
               <div className="absolute inset-0 bg-black/10"></div>
 
               <div className="absolute -bottom-12 left-8">
                 <div className="w-24 h-24 rounded-3xl bg-[#0b1120] border-4 border-[#0b1120] p-1 shadow-2xl">
-                  <div className="w-full h-full rounded-[20px] bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center">
+                  <div className="w-full h-full rounded-[20px] bg-linear-to-br from-pink-500 to-violet-600 flex items-center justify-center">
                     <span className="text-3xl font-black text-white">
                       {admin?.name?.charAt(0).toUpperCase()}
                     </span>
@@ -157,7 +157,7 @@ export default function AdminSettingsPage() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl bg-white/[0.03] border border-white/5 p-4 text-center"
+                    className="rounded-2xl bg-white/3 border border-white/5 p-4 text-center"
                   >
                     <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center mx-auto mb-3">
                       <i className={`${item.icon} text-pink-400`}></i>
@@ -191,14 +191,14 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Password Card */}
-          <div className="rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-8 relative overflow-hidden">
+          <div className="rounded-4xl border border-white/10 bg-white/4 backdrop-blur-xl p-8 relative overflow-hidden">
 
             {/* Glow */}
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-violet-500/10 rounded-full blur-3xl"></div>
 
             {/* Header */}
             <div className="mb-8">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center shadow-xl shadow-pink-500/20 mb-5">
+              <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-pink-500 to-violet-600 flex items-center justify-center shadow-xl shadow-pink-500/20 mb-5">
                 <i className="ri-lock-password-line text-white text-2xl"></i>
               </div>
 
@@ -236,7 +236,7 @@ export default function AdminSettingsPage() {
                     {label}
                   </label>
 
-                  <div className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 focus-within:border-pink-500/30 transition-all">
+                  <div className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/3 px-4 py-4 focus-within:border-pink-500/30 transition-all">
 
                     <i className={`${icon} text-gray-500 group-focus-within:text-pink-400 transition-all`}></i>
 
@@ -301,7 +301,7 @@ export default function AdminSettingsPage() {
               )}
 
               {/* Password Strength */}
-              <div className="rounded-2xl bg-white/[0.03] border border-white/5 p-5">
+              <div className="rounded-2xl bg-white/3 border border-white/5 p-5">
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-sm text-gray-400">
                     Password Strength
@@ -313,7 +313,7 @@ export default function AdminSettingsPage() {
                 </div>
 
                 <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden">
-                  <div className="h-full w-[82%] rounded-full bg-gradient-to-r from-green-400 to-emerald-500"></div>
+                  <div className="h-full w-[82%] rounded-full bg-linear-to-r from-green-400 to-emerald-500"></div>
                 </div>
 
                 <p className="text-xs text-gray-500 mt-3">
@@ -329,12 +329,12 @@ export default function AdminSettingsPage() {
                 ${
                   loading
                     ? "bg-white/10 text-gray-500 cursor-not-allowed"
-                    : "bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-600 text-white hover:scale-[1.02] hover:shadow-2xl hover:shadow-pink-500/30"
+                    : "bg-linear-to-r from-pink-500 via-fuchsia-500 to-violet-600 text-white hover:scale-[1.02] hover:shadow-2xl hover:shadow-pink-500/30"
                 }`}
               >
 
                 {!loading && (
-                  <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                  <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
                 )}
 
                 <span className="relative flex items-center justify-center gap-2">
