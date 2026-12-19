@@ -13,6 +13,14 @@ pnpm dev
 # or
 bun dev
 ```
+---
+
+### Default Super Admin (Direct work)
+
+Email:    ninjasingh27619@gmail.com
+Password: Ninja@123
+
+---
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
