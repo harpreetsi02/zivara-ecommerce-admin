@@ -83,6 +83,13 @@ export const adminProductAPI = {
   }),
 };
 
+export const userAPI = {
+  changePassword: (body) => request("/user/change-password", {
+    method: "PUT",
+    body: JSON.stringify(body),
+  }),
+};
+
 export const adminOrderAPI = {
   getAll: () => request("/admin/orders"),
   updateStatus: (id, status) => request(`/orders/${id}/status?status=${status}`, {

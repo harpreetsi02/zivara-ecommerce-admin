@@ -4,6 +4,7 @@ import { useState } from "react";
 import AdminLayout from "@/components/AdminLayout";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { useRouter } from "next/navigation";
+import { userAPI } from "@/utils/api";
 import "remixicon/fonts/remixicon.css";
 
 export default function AdminSettingsPage() {
