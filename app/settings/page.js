@@ -18,7 +18,6 @@ export default function AdminSettingsPage() {
   });
 
   const [show, setShow] = useState({
-    current: false,
     newPass: false,
     confirm: false,
   });
@@ -242,7 +241,7 @@ export default function AdminSettingsPage() {
                     <i className={`${icon} text-gray-500 group-focus-within:text-pink-400 transition-all`}></i>
 
                     <input
-                      type={show[key] ? "text" : "password"}
+                      type={key === "current" || !show[key] ? "password" : "text"}
                       value={form[key]}
                       onChange={(e) =>
                         setForm((p) => ({
@@ -254,6 +253,7 @@ export default function AdminSettingsPage() {
                       className="flex-1 bg-transparent outline-none text-sm text-white placeholder:text-gray-500"
                     />
 
+                    {key !== "current" && (
                     <button
                       type="button"
                       onClick={() =>
@@ -272,6 +272,7 @@ export default function AdminSettingsPage() {
                         }
                       ></i>
                     </button>
+                    )}
                   </div>
                 </div>
               ))}
